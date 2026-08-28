@@ -133,6 +133,27 @@ section{padding:64px 0}
 .card .role-line{font-size:12.5px;color:var(--faint);margin-top:16px;font-weight:500}
 .card .role-line a{color:var(--blue);font-weight:600}
 
+/* skills */
+.skills-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.skill-cat{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:26px;box-shadow:var(--shadow-sm);transition:box-shadow .22s,border-color .22s}
+.skill-cat:hover{box-shadow:var(--shadow-md);border-color:color-mix(in srgb,var(--blue) 30%,var(--border))}
+.skill-cat .cat-h{display:flex;align-items:center;gap:9px;font-size:1rem;font-weight:700;margin:0}
+.skill-cat .cat-h .dot{width:8px;height:8px;border-radius:50%;background:var(--blue);flex-shrink:0}
+.skill-cat .cat-sub{font-size:12.5px;color:var(--faint);margin:5px 0 16px}
+.skill-pills{display:flex;flex-wrap:wrap;gap:8px}
+.skill{display:inline-flex;align-items:center;background:var(--bg-soft);border:1px solid var(--border);color:var(--sub);font-size:13.5px;font-weight:600;padding:7px 14px;border-radius:999px;transition:.15s}
+.skill:hover{color:var(--blue);border-color:color-mix(in srgb,var(--blue) 45%,var(--border));background:var(--blue-soft)}
+
+/* education */
+.edu-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.edu-card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:26px;box-shadow:var(--shadow-sm);display:flex;gap:16px;align-items:flex-start}
+.edu-ico{width:44px;height:44px;border-radius:13px;background:var(--blue-soft);color:var(--blue);display:grid;place-items:center;flex-shrink:0}
+.edu-ico svg{width:22px;height:22px}
+.edu-card .edu-when{font-size:12.5px;color:var(--faint);font-weight:600}
+.edu-card h3{font-size:1.12rem;font-weight:700;margin:4px 0 0;letter-spacing:-.01em}
+.edu-card .edu-meta{font-size:13px;color:var(--sub);margin-top:3px}
+.edu-card .edu-desc{font-size:13.5px;color:var(--sub);margin-top:9px}
+
 /* timeline */
 .timeline{position:relative;padding-left:26px}
 .timeline::before{content:"";position:absolute;left:5px;top:6px;bottom:6px;width:2px;background:var(--border)}
@@ -185,7 +206,7 @@ footer{border-top:1px solid var(--border);padding:32px 0;color:var(--faint)}
   .hero-inner{grid-template-columns:1fr;gap:36px;padding:64px 20px 56px;text-align:center}
   .hero-copy p.lead{margin-left:auto;margin-right:auto}
   .hero-actions{justify-content:center}
-  .work-grid,.side-grid{grid-template-columns:1fr}
+  .work-grid,.side-grid,.skills-grid,.edu-grid{grid-template-columns:1fr}
   .card{padding:26px}
   .metrics{gap:28px}
   section{padding:52px 0}
@@ -304,12 +325,54 @@ footer{border-top:1px solid var(--border);padding:32px 0;color:var(--faint)}
     </div>
   </section>
 
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="eyebrow">TECH STACK</div>
+        <h2 class="sec-title">기술 스택</h2>
+        <p class="sec-sub">직접 코드로 다뤄본 기술만 정리했습니다</p>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-cat reveal">
+          <h3 class="cat-h"><span class="dot"></span>백엔드 코어</h3>
+          <p class="cat-sub">Java · Spring 기반 REST API와 도메인 설계</p>
+          <div class="skill-pills">
+            <span class="skill">Java</span><span class="skill">Spring Boot</span><span class="skill">JPA</span><span class="skill">REST API</span><span class="skill">Python</span>
+          </div>
+        </div>
+        <div class="skill-cat reveal">
+          <h3 class="cat-h"><span class="dot"></span>데이터 &amp; 메시징</h3>
+          <p class="cat-sub">정합성·비동기 이벤트 처리의 핵심</p>
+          <div class="skill-pills">
+            <span class="skill">MySQL</span><span class="skill">Redis</span><span class="skill">Amazon SQS</span><span class="skill">Outbox Pattern</span><span class="skill">Flyway</span>
+          </div>
+        </div>
+        <div class="skill-cat reveal">
+          <h3 class="cat-h"><span class="dot"></span>테스트 &amp; 품질</h3>
+          <p class="cat-sub">동시성·회귀를 코드로 고정</p>
+          <div class="skill-pills">
+            <span class="skill">JUnit 5</span><span class="skill">CountDownLatch</span><span class="skill">Playwright</span><span class="skill">동시성 테스트</span>
+          </div>
+        </div>
+        <div class="skill-cat reveal">
+          <h3 class="cat-h"><span class="dot"></span>최적화 &amp; 협업</h3>
+          <p class="cat-sub">데이터/최적화 도메인과 협업 도구</p>
+          <div class="skill-pills">
+            <span class="skill">OR-Tools</span><span class="skill">CP-SAT</span><span class="skill">Git</span><span class="skill">GitHub</span><span class="skill">IntelliJ IDEA</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- CAREER -->
   <section id="career">
     <div class="wrap">
       <div class="sec-head reveal">
         <div class="eyebrow">CAREER</div>
-        <h2 class="sec-title">걸어온 길</h2>
+        <h2 class="sec-title">경력 · 프로젝트</h2>
+        <p class="sec-sub">부트캠프에서 전담·리드한 백엔드 프로젝트</p>
       </div>
       <div class="timeline">
         <div class="tl-item now reveal">
@@ -333,19 +396,35 @@ footer{border-top:1px solid var(--border);padding:32px 0;color:var(--faint)}
           <p class="tl-desc">CP-SAT 제약 최적화(마감·용량·선수관계·목적함수), FSRS 간격 반복 복습, 설명가능 rule-based 이탈위험 스코어를 구현. INFEASIBLE을 조용히 미루지 않고 부족분을 역산해 정직하게 처리.</p>
           <div class="tl-chips chips"><span class="chip">Python</span><span class="chip">OR-Tools</span><span class="chip">CP-SAT</span><span class="chip">py-fsrs</span><span class="chip">Clean Architecture</span></div>
         </div>
-        <div class="tl-item reveal">
-          <div class="tl-date tnum">2026.02 – 2026.08</div>
-          <div class="tl-title"><h3>원티드 프리온보딩 백엔드 부트캠프</h3></div>
-          <div class="tl-org">원티드랩</div>
-          <p class="tl-desc">Java·Spring·JPA 기반 REST API와 도메인 설계를 학습하고, 부족했던 비동기 이벤트 처리·동시성 테스트를 팀 프로젝트 2건에 직접 적용하며 보완.</p>
-          <div class="tl-chips chips"><span class="chip">Java</span><span class="chip">Spring</span><span class="chip">JPA</span><span class="chip">REST API</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="eyebrow">EDUCATION</div>
+        <h2 class="sec-title">교육 · 학력</h2>
+      </div>
+      <div class="edu-grid">
+        <div class="edu-card reveal">
+          <div class="edu-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg></div>
+          <div>
+            <div class="edu-when tnum">2026.02 – 2026.08</div>
+            <h3>원티드 프리온보딩 백엔드 부트캠프</h3>
+            <div class="edu-meta">원티드랩 · 수료</div>
+            <p class="edu-desc">Java·Spring·JPA 기반 REST API·도메인 설계를 학습하고, 비동기 이벤트 처리·동시성 테스트를 팀 프로젝트 2건에 직접 적용하며 보완.</p>
+          </div>
         </div>
-        <div class="tl-item reveal">
-          <div class="tl-date tnum">– 2027.02 졸업예정</div>
-          <div class="tl-title"><h3>을지대학교 빅데이터의료융합학과</h3></div>
-          <div class="tl-org">학사 · GPA 3.43 / 4.5</div>
-          <p class="tl-desc">대용량 데이터·통계·SQL 전공. 데이터 처리와 정합성에 대한 관심의 출발점.</p>
-          <div class="tl-chips chips"><span class="chip">SQL</span><span class="chip">Statistics</span><span class="chip">Data</span></div>
+        <div class="edu-card reveal">
+          <div class="edu-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/></svg></div>
+          <div>
+            <div class="edu-when tnum">2027.02 졸업예정</div>
+            <h3>을지대학교 빅데이터의료융합학과</h3>
+            <div class="edu-meta">학사 · GPA 3.43 / 4.5</div>
+            <p class="edu-desc">대용량 데이터·통계·SQL 전공. 데이터 처리와 정합성에 대한 관심의 출발점.</p>
+          </div>
         </div>
       </div>
     </div>
